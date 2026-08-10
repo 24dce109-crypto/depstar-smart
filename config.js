@@ -1,0 +1,2 @@
+const SUPABASE_URL = "https://beuemfrakybqpnaudyta.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJldWVtZnJha3licXBuYXVkeXRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzNzYxODMsImV4cCI6MjEwMTk1MjE4M30.ZyF3VO02YjYq3M53neNE2M_GFOwxV4fo-prueBdZ84g";

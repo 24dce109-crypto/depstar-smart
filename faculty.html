@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Faculty Dashboard
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css">
+    
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="supabase-client.js"></script>
+
+</head>
+
+
+<body>
+
+
+<header class="dashboard-nav">
+
+    <a href="index.html"
+       class="brand">
+
+        Depstar<span>Smart</span>
+
+    </a>
+
+
+    <div class="nav-user">
+
+        👨‍🏫 Faculty
+
+        <a href="login.html">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<div class="dashboard-layout">
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <a href="#dashboard"
+       class="active">
+
+        Dashboard
+
+    </a>
+
+    <a href="#availability">
+
+        My Availability
+
+    </a>
+
+    <a href="#schedule">
+
+        My Schedule
+
+    </a>
+
+    <a href="#messages">
+
+        Student Messages
+
+    </a>
+
+    <a href="#announcements">
+
+        Announcements
+
+    </a>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="dashboard-main">
+
+
+<div class="page-heading">
+
+    <div>
+
+        <span class="badge">
+            Faculty Module
+        </span>
+
+        <h1>
+            Faculty Dashboard
+        </h1>
+
+        <p>
+            Manage your availability and
+            communicate with students.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <span>
+            Today's Classes
+        </span>
+
+        <strong>
+            4
+        </strong>
+
+        <small>
+            Scheduled
+        </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            Free Periods
+        </span>
+
+        <strong>
+            3
+        </strong>
+
+        <small>
+            Available for meetings
+        </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            Messages
+        </span>
+
+        <strong>
+            6
+        </strong>
+
+        <small>
+            Unread
+        </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            Notices
+        </span>
+
+        <strong>
+            2
+        </strong>
+
+        <small>
+            Published
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- AVAILABILITY -->
+
+<section id="availability"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                My Availability
+            </h2>
+
+            <p>
+                Update your current status.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="availability-control" id="facultyAvailabilityControl">
+
+        <label class="status-option">
+            <input type="radio" name="status" value="available" onchange="updateFacultyStatus(this.value)">
+            🟢 Available
+        </label>
+
+        <label class="status-option">
+            <input type="radio" name="status" value="busy" onchange="updateFacultyStatus(this.value)">
+            🔴 Busy
+        </label>
+
+        <label class="status-option">
+            <input type="radio" name="status" value="in_meeting" onchange="updateFacultyStatus(this.value)">
+            🟡 In Meeting
+        </label>
+
+    </div>
+
+</section>
+
+
+<!-- SCHEDULE -->
+
+<section id="schedule"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Today's Schedule
+            </h2>
+
+            <p>
+                Your timetable and free periods.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    Time
+                </th>
+
+                <th>
+                    Activity
+                </th>
+
+                <th>
+                    Room
+                </th>
+
+                <th>
+                    Availability
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody id="facultyScheduleTbody">
+            <tr>
+                <td colspan="4">Loading schedule...</td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</section>
+
+
+<!-- STUDENT MESSAGES -->
+
+<section id="messages"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Student Messages
+            </h2>
+
+            <p>
+                Recent requests from students.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div id="facultyMessagesContainer">
+        <p class="muted">Loading messages...</p>
+    </div>
+
+</section>
+
+
+<!-- ANNOUNCEMENT -->
+
+<section id="announcements"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Send Announcement
+            </h2>
+
+            <p>
+                Notify students about leave
+                or schedule changes.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <input
+        type="text"
+        id="facultyAnnounceTitle"
+        placeholder="Announcement title"
+    >
+
+
+    <textarea
+        id="facultyAnnounceContent"
+        placeholder="Write announcement...">
+    </textarea>
+
+
+    <button class="btn btn-primary" onclick="submitFacultyAnnouncement(this)">
+
+        Notify Students
+
+    </button>
+
+</section>
+
+
+</main>
+
+</div>
+
+<!-- Reply Message Modal -->
+<div class="modal-overlay" id="replyMessageModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Reply to Student</h3>
+            <button class="close-btn" onclick="closeModal('replyMessageModal')">&times;</button>
+        </div>
+        <form id="replyMessageForm" onsubmit="event.preventDefault(); submitReplyMessage();">
+            <p style="margin-bottom: 15px; color: var(--muted);" id="replyToStudentName">Replying to...</p>
+            <input type="hidden" id="replyStudentId">
+            <textarea id="replyMessageContent" required placeholder="Type your reply here..."></textarea>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeModal('replyMessageModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="replyMessageSubmitBtn">Send Reply</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Enforce role
+    enforceRole('faculty');
+</script>
+<script src="script.js"></script>
+</body>
+
+</html>

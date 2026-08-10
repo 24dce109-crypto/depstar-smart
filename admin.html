@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Admin Dashboard
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css">
+    
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="supabase-client.js"></script>
+
+</head>
+
+
+<body>
+
+
+<header class="dashboard-nav">
+
+    <a href="index.html"
+       class="brand">
+
+        Depstar<span>Smart</span>
+
+    </a>
+
+
+    <div class="nav-user">
+
+        ⚙️ Admin
+
+        <a href="login.html">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<div class="dashboard-layout">
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <a href="#dashboard"
+       class="active">
+
+        Dashboard
+
+    </a>
+
+    <a href="#users">
+
+        Manage Users
+
+    </a>
+
+    <a href="#rooms">
+
+        Manage Rooms
+
+    </a>
+
+    <a href="#schedule">
+
+        Manage Schedule
+
+    </a>
+
+    <a href="#announcements">
+
+        Announcements
+
+    </a>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="dashboard-main">
+
+
+<div class="page-heading">
+
+    <div>
+
+        <span class="badge">
+            Admin Module
+        </span>
+
+        <h1>
+            Admin Dashboard
+        </h1>
+
+        <p>
+            Manage the complete campus
+            availability system.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="stats-grid">
+
+
+    <div class="stat-card">
+
+        <span>
+            Total Students
+        </span>
+
+        <strong>
+            850
+        </strong>
+
+        <small>
+            Registered
+        </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            Faculty
+        </span>
+
+        <strong>
+            75
+        </strong>
+
+        <small>
+            Registered
+        </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            Rooms
+        </span>
+
+        <strong>
+            42
+        </strong>
+
+        <small>
+            Managed
+        </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            Labs
+        </span>
+
+        <strong>
+            18
+        </strong>
+
+        <small>
+            Managed
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- MANAGE USERS -->
+
+<section id="users"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Manage Users
+            </h2>
+
+            <p>
+                View and manage student and
+                faculty accounts.
+            </p>
+
+        </div>
+
+        <button class="btn btn-primary">
+
+            + Add User
+
+        </button>
+
+    </div>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    Name
+                </th>
+
+                <th>
+                    ID
+                </th>
+
+                <th>
+                    Role
+                </th>
+
+                <th>
+                    Status
+                </th>
+
+                <th>
+                    Action
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            <tr>
+
+                <td>
+                    Student Name
+                </td>
+
+                <td>
+                    24DCE001
+                </td>
+
+                <td>
+                    Student
+                </td>
+
+                <td>
+
+                    <span class="pill available">
+                        Active
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <button class="small-btn">
+                        Edit
+                    </button>
+
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Faculty Name
+                </td>
+
+                <td>
+                    FAC001
+                </td>
+
+                <td>
+                    Faculty
+                </td>
+
+                <td>
+
+                    <span class="pill available">
+                        Active
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <button class="small-btn">
+                        Edit
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+
+<!-- ROOMS -->
+
+<section id="rooms"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Manage Rooms & Labs
+            </h2>
+
+            <p>
+                Control room details and availability.
+            </p>
+
+        </div>
+
+        <button class="btn btn-primary" onclick="openModal('addRoomModal')">
+
+            + Add Room
+
+        </button>
+
+    </div>
+
+
+    <div class="room-grid">
+
+
+        <div class="room-card">
+
+            <strong>
+                Room 101
+            </strong>
+
+            <span>
+                Classroom • Block A
+            </span>
+
+            <span class="pill available">
+                Available
+            </span>
+
+        </div>
+
+
+        <div class="room-card">
+
+            <strong>
+                Room 204
+            </strong>
+
+            <span>
+                Computer Lab • Block B
+            </span>
+
+            <span class="pill busy">
+                Occupied
+            </span>
+
+        </div>
+
+
+        <div class="room-card">
+
+            <strong>
+                Lab 302
+            </strong>
+
+            <span>
+                Network Lab • Block C
+            </span>
+
+            <span class="pill available">
+                Available
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SCHEDULE -->
+
+<section id="schedule"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Manage Schedule
+            </h2>
+
+            <p>
+                Add or update classroom and
+                faculty schedules.
+            </p>
+
+        </div>
+
+
+        <button class="btn btn-primary" onclick="openModal('addScheduleModal'); populateScheduleModal();">
+
+            + Add Schedule
+
+        </button>
+
+    </div>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    Day
+                </th>
+
+                <th>
+                    Time
+                </th>
+
+                <th>
+                    Subject
+                </th>
+
+                <th>
+                    Room
+                </th>
+
+                <th>
+                    Faculty
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            <tr>
+
+                <td>
+                    Monday
+                </td>
+
+                <td>
+                    10:00 - 11:00
+                </td>
+
+                <td>
+                    TOC
+                </td>
+
+                <td>
+                    Room 101
+                </td>
+
+                <td>
+                    Faculty Name
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Monday
+                </td>
+
+                <td>
+                    11:00 - 12:00
+                </td>
+
+                <td>
+                    DBMS
+                </td>
+
+                <td>
+                    Lab 204
+                </td>
+
+                <td>
+                    Faculty Name
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+
+<!-- ANNOUNCEMENT -->
+
+<section id="announcements"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Campus Announcement
+            </h2>
+
+            <p>
+                Publish an important message
+                to users.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <input
+        type="text"
+        placeholder="Announcement title"
+    >
+
+
+    <textarea
+        placeholder="Write announcement...">
+    </textarea>
+
+
+    <button class="btn btn-primary">
+
+        Publish Announcement
+
+    </button>
+
+</section>
+
+
+</main>
+
+</div>
+
+<!-- =========================================================
+   MODALS
+   ========================================================= -->
+
+<!-- Add Room Modal -->
+<div class="modal-overlay" id="addRoomModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Add New Room</h3>
+            <button class="close-btn" onclick="closeModal('addRoomModal')">&times;</button>
+        </div>
+        <form id="addRoomForm" onsubmit="event.preventDefault(); submitAddRoom();">
+            <label>Room Number</label>
+            <input type="text" id="addRoomNumber" required placeholder="e.g. A-101">
+            
+            <label>Building / Block</label>
+            <input type="text" id="addRoomBlock" required placeholder="e.g. Academic Block A">
+            
+            <label>Room Type</label>
+            <select id="addRoomType" required>
+                <option value="Classroom">Classroom</option>
+                <option value="Computer Lab">Computer Lab</option>
+                <option value="Network Lab">Network Lab</option>
+                <option value="Auditorium">Auditorium</option>
+            </select>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeModal('addRoomModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="addRoomSubmitBtn">Add Room</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Add Schedule Modal -->
+<div class="modal-overlay" id="addScheduleModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Add Schedule</h3>
+            <button class="close-btn" onclick="closeModal('addScheduleModal')">&times;</button>
+        </div>
+        <form id="addScheduleForm" onsubmit="event.preventDefault(); submitAddSchedule();">
+            <label>Subject</label>
+            <input type="text" id="schedSubject" required placeholder="e.g. Data Structures">
+            
+            <label>Faculty</label>
+            <select id="schedFaculty" required>
+                <option value="">Select Faculty...</option>
+                <!-- Populated dynamically -->
+            </select>
+            
+            <label>Room</label>
+            <select id="schedRoom" required>
+                <option value="">Select Room...</option>
+                <!-- Populated dynamically -->
+            </select>
+            
+            <label>Day of Week</label>
+            <select id="schedDay" required>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+            </select>
+            
+            <label>Start Time</label>
+            <input type="time" id="schedStart" required>
+            
+            <label>End Time</label>
+            <input type="time" id="schedEnd" required>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeModal('addScheduleModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="addSchedSubmitBtn">Add Schedule</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Delete Room Confirm Modal -->
+<div class="modal-overlay" id="deleteRoomModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Delete Room</h3>
+            <button class="close-btn" onclick="closeModal('deleteRoomModal')">&times;</button>
+        </div>
+        <p>Are you sure you want to delete this room? This action cannot be undone and will remove all associated schedules.</p>
+        <input type="hidden" id="deleteRoomId">
+        <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('deleteRoomModal')">Cancel</button>
+            <button type="button" class="btn btn-primary" style="background-color: var(--danger);" onclick="submitDeleteRoom()">Yes, Delete Room</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Enforce role
+    enforceRole('admin');
+</script>
+<script src="script.js"></script>
+</body>
+
+</html>

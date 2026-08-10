@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Depstar Smart Availability App</title>
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="supabase-client.js"></script>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <a href="index.html" class="brand">
+        Depstar<span>Smart</span>
+    </a>
+
+    <nav>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+
+        <a href="login.html" class="btn btn-primary">
+            Login
+        </a>
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="badge">
+            Smart Campus Solution
+        </span>
+
+        <h1>
+            Find the right place.
+            <br>
+            <span>At the right time.</span>
+        </h1>
+
+        <p>
+            Depstar Smart Availability App helps students and faculty
+            check real-time classroom and laboratory availability,
+            faculty schedules, messages, leave notices and important
+            announcements.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="login.html"
+               class="btn btn-primary">
+                Get Started
+            </a>
+
+            <a href="#features"
+               class="btn btn-outline">
+                Explore Features
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Availability Preview -->
+
+    <div class="hero-card">
+
+        <div class="status-dot"></div>
+
+        <p>Campus Availability</p>
+
+        <h2>Live Status</h2>
+
+        <div class="availability-row">
+
+            <span>Lab 101</span>
+
+            <strong class="available">
+                Available
+            </strong>
+
+        </div>
+
+        <div class="availability-row">
+
+            <span>Room 204</span>
+
+            <strong class="busy">
+                Occupied
+            </strong>
+
+        </div>
+
+        <div class="availability-row">
+
+            <span>Lab 302</span>
+
+            <strong class="available">
+                Available
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section id="features" class="section">
+
+    <div class="section-title">
+
+        <span class="badge">
+            Core Modules
+        </span>
+
+        <h2>
+            Everything in one campus app
+        </h2>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+
+        <!-- Student -->
+
+        <article class="feature-card">
+
+            <div class="icon">
+                🎓
+            </div>
+
+            <h3>
+                Student Module
+            </h3>
+
+            <p>
+                Check classrooms, laboratories,
+                faculty availability, timetable
+                and send messages.
+            </p>
+
+        </article>
+
+
+        <!-- Faculty -->
+
+        <article class="feature-card">
+
+            <div class="icon">
+                👨‍🏫
+            </div>
+
+            <h3>
+                Faculty Module
+            </h3>
+
+            <p>
+                View schedules, manage availability
+                and notify students about changes.
+            </p>
+
+        </article>
+
+
+        <!-- Admin -->
+
+        <article class="feature-card">
+
+            <div class="icon">
+                ⚙️
+            </div>
+
+            <h3>
+                Admin Module
+            </h3>
+
+            <p>
+                Manage users, rooms, labs,
+                schedules and announcements.
+            </p>
+
+        </article>
+
+
+        <!-- Notification -->
+
+        <article class="feature-card">
+
+            <div class="icon">
+                🔔
+            </div>
+
+            <h3>
+                Notifications
+            </h3>
+
+            <p>
+                Get quick updates about leave,
+                schedule changes and important notices.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="section about">
+
+    <div>
+
+        <span class="badge">
+            About the Project
+        </span>
+
+        <h2>
+            Designed for a smarter campus
+        </h2>
+
+        <p>
+            The application reduces the time spent searching
+            for vacant classrooms and finding faculty members.
+            It provides a single digital platform for students,
+            faculty and administrators.
+        </p>
+
+    </div>
+
+
+    <div class="about-points">
+
+        <div>
+            ✓ Real-time room availability
+        </div>
+
+        <div>
+            ✓ Faculty timetable visibility
+        </div>
+
+        <div>
+            ✓ Student–faculty messaging
+        </div>
+
+        <div>
+            ✓ Instant announcements
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 Depstar Smart Availability App |
+    SGP Project
+
+</footer>
+
+<script>
+document.addEventListener('authReady', (e) => {
+    const profile = e.detail.profile;
+    if (profile) {
+        // Change login button to Dashboard if logged in
+        const loginBtns = document.querySelectorAll('a[href="login.html"]');
+        loginBtns.forEach(btn => {
+            btn.href = `${profile.role}.html`;
+            btn.textContent = 'Go to Dashboard';
+        });
+    }
+});
+</script>
+</body>
+</html>

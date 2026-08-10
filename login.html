@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Login | Depstar Smart Availability
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css">
+    
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="supabase-client.js"></script>
+
+</head>
+
+
+<body class="login-page">
+
+
+<div class="login-wrapper">
+
+
+    <!-- LEFT SIDE -->
+
+    <div class="login-brand">
+
+        <a href="index.html"
+           class="brand">
+
+            Depstar<span>Smart</span>
+
+        </a>
+
+        <h1>
+            Welcome Back!
+        </h1>
+
+        <p>
+            Login to access your campus dashboard.
+        </p>
+
+    </div>
+
+
+    <!-- LOGIN FORM -->
+
+    <form class="login-card"
+          onsubmit="return loginUser()">
+
+        <h2>
+            Sign In
+        </h2>
+
+        <p class="muted">
+            Select your role and enter your credentials.
+        </p>
+
+        <!-- ROLE -->
+        <label>
+            Login As
+        </label>
+        <select id="role" required>
+            <option value="">
+                Select Role
+            </option>
+            <option value="student">
+                Student
+            </option>
+            <option value="faculty">
+                Faculty
+            </option>
+            <option value="admin">
+                Admin
+            </option>
+        </select>
+
+
+        <!-- USER ID -->
+
+        <label>
+            Email / ID
+        </label>
+
+        <input
+            id="email"
+            type="text"
+            placeholder="Enter your ID or email"
+            required
+        >
+
+
+        <!-- PASSWORD -->
+
+        <label>
+            Password
+        </label>
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Enter password"
+            required
+        >
+
+
+        <button
+            type="submit"
+            id="loginBtn"
+            class="btn btn-primary full">
+
+            Login
+
+        </button>
+
+
+        <p id="loginMsg"
+           class="form-message">
+        </p>
+
+
+        <a href="index.html"
+           class="back-link">
+
+            ← Back to Home
+
+        </a>
+
+    </form>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+async function loginUser() {
+    event.preventDefault(); // Prevent form submission
+    
+    const role = document.getElementById("role").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const loginMsg = document.getElementById("loginMsg");
+    const loginBtn = document.getElementById("loginBtn");
+
+    if (!role) {
+        alert("Please select your role.");
+        return false;
+    }
+
+    loginMsg.textContent = "Logging in...";
+    loginMsg.style.color = "blue";
+    loginBtn.disabled = true;
+
+    try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password,
+        });
+
+        if (error) throw error;
+
+        // Fetch profile to get role
+        const { data: profileData, error: profileError } = await supabaseClient
+            .from('profiles')
+            .select('role')
+            .eq('id', data.user.id)
+            .maybeSingle();
+
+        if (profileError) throw profileError;
+        
+        if (!profileData) {
+            await supabaseClient.auth.signOut();
+            throw new Error("Profile not found! If you created this user before the database trigger was added, please delete the user in Supabase and recreate them.");
+        }
+        
+        if (profileData.role !== role) {
+            await supabaseClient.auth.signOut();
+            throw new Error(`Role mismatch. This account is registered as ${profileData.role}.`);
+        }
+
+        loginMsg.textContent = "Success! Redirecting...";
+        loginMsg.style.color = "green";
+
+        // Redirect based on role
+        if (profileData.role === 'admin') {
+            window.location.href = "admin.html";
+        } else if (profileData.role === 'faculty') {
+            window.location.href = "faculty.html";
+        } else {
+            window.location.href = "student.html";
+        }
+    } catch (err) {
+        loginMsg.textContent = err.message;
+        loginMsg.style.color = "red";
+        loginBtn.disabled = false;
+    }
+
+    return false;
+}
+
+</script>
+
+</body>
+
+</html>

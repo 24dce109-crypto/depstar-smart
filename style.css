@@ -1,0 +1,1818 @@
+/* =========================================================
+   DEPSTAR SMART AVAILABILITY APP
+   COMMON CSS FILE
+   ========================================================= */
+
+
+/* =========================
+   1. BASIC RESET
+   ========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* =========================
+   2. COLOR VARIABLES
+   ========================= */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --secondary: #0f172a;
+
+    --text: #1e293b;
+    --muted: #64748b;
+
+    --white: #ffffff;
+    --light: #f8fafc;
+
+    --border: #e2e8f0;
+
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+
+    --shadow:
+        0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================================================
+   3. NAVBAR
+   ========================================================= */
+
+.navbar,
+.dashboard-nav {
+
+    height: 72px;
+
+    background-color: var(--white);
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+}
+
+
+/* Logo */
+
+.brand {
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: var(--secondary);
+
+}
+
+.brand span {
+
+    color: var(--primary);
+
+}
+
+
+/* Navbar Links */
+
+.navbar nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 28px;
+
+}
+
+.navbar nav a:not(.btn) {
+
+    color: var(--muted);
+
+    font-weight: 600;
+
+    transition: 0.3s;
+
+}
+
+.navbar nav a:not(.btn):hover {
+
+    color: var(--primary);
+
+}
+
+
+/* =========================================================
+   4. BUTTONS
+   ========================================================= */
+
+.btn {
+
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 11px 20px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    display: inline-block;
+
+    transition: 0.3s;
+
+}
+
+
+/* Primary Button */
+
+.btn-primary {
+
+    background-color: var(--primary);
+
+    color: white;
+
+}
+
+.btn-primary:hover {
+
+    background-color: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* Outline Button */
+
+.btn-outline {
+
+    background-color: white;
+
+    color: var(--secondary);
+
+    border: 1px solid var(--border);
+
+}
+
+.btn-outline:hover {
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+
+}
+
+
+/* Full Width Button */
+
+.full {
+
+    width: 100%;
+
+}
+
+
+/* Small Button */
+
+.small-btn {
+
+    border: 1px solid var(--border);
+
+    background-color: white;
+
+    color: var(--primary);
+
+    padding: 7px 12px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+    transition: 0.3s;
+
+}
+
+.small-btn:hover {
+
+    background-color: #eff6ff;
+
+    border-color: var(--primary);
+
+}
+
+
+/* =========================================================
+   5. BADGE
+   ========================================================= */
+
+.badge {
+
+    display: inline-block;
+
+    background-color: #dbeafe;
+
+    color: #1d4ed8;
+
+    padding: 6px 12px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+/* =========================================================
+   6. HOME PAGE - HERO
+   ========================================================= */
+
+.hero {
+
+    min-height: 620px;
+
+    padding: 90px 8%;
+
+    display: grid;
+
+    grid-template-columns: 1.2fr 0.8fr;
+
+    align-items: center;
+
+    gap: 70px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #ffffff
+        );
+
+}
+
+
+/* Hero Heading */
+
+.hero h1 {
+
+    font-size: clamp(42px, 6vw, 68px);
+
+    line-height: 1.05;
+
+    margin: 20px 0;
+
+    color: var(--secondary);
+
+}
+
+.hero h1 span {
+
+    color: var(--primary);
+
+}
+
+
+/* Hero Paragraph */
+
+.hero p {
+
+    max-width: 650px;
+
+    color: var(--muted);
+
+    font-size: 18px;
+
+}
+
+
+/* Hero Buttons */
+
+.hero-actions {
+
+    display: flex;
+
+    gap: 14px;
+
+    margin-top: 30px;
+
+}
+
+
+/* =========================================================
+   7. HERO AVAILABILITY CARD
+   ========================================================= */
+
+.hero-card {
+
+    background-color: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.status-dot {
+
+    width: 12px;
+
+    height: 12px;
+
+    border-radius: 50%;
+
+    background-color: var(--success);
+
+    display: inline-block;
+
+    box-shadow:
+        0 0 0 6px #dcfce7;
+
+    margin-bottom: 15px;
+
+}
+
+
+.hero-card h2 {
+
+    margin: 5px 0 20px;
+
+}
+
+
+.availability-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 16px 0;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+/* =========================================================
+   8. STATUS COLORS
+   ========================================================= */
+
+.available {
+
+    color: var(--success);
+
+}
+
+.busy {
+
+    color: var(--danger);
+
+}
+
+.completed {
+
+    color: #475569;
+
+}
+
+.upcoming {
+
+    color: var(--warning);
+
+}
+
+.active-pill {
+
+    color: var(--primary);
+
+}
+
+
+/* =========================================================
+   9. GENERAL SECTION
+   ========================================================= */
+
+.section {
+
+    padding: 80px 8%;
+
+}
+
+
+.section-title {
+
+    text-align: center;
+
+    margin-bottom: 45px;
+
+}
+
+
+.section-title h2 {
+
+    font-size: 36px;
+
+    margin-top: 10px;
+
+}
+
+
+/* =========================================================
+   10. FEATURE CARDS
+   ========================================================= */
+
+.feature-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 22px;
+
+}
+
+
+.feature-card {
+
+    background-color: white;
+
+    padding: 28px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+
+    transition: 0.3s;
+
+}
+
+
+.feature-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(15, 23, 42, 0.12);
+
+}
+
+
+.feature-card .icon {
+
+    font-size: 30px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.feature-card h3 {
+
+    margin-bottom: 8px;
+
+}
+
+
+.feature-card p {
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   11. ABOUT SECTION
+   ========================================================= */
+
+.about {
+
+    background-color: white;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 70px;
+
+    align-items: center;
+
+}
+
+
+.about h2 {
+
+    font-size: 36px;
+
+    margin: 12px 0;
+
+}
+
+
+.about p {
+
+    color: var(--muted);
+
+}
+
+
+.about-points div {
+
+    padding: 15px 0;
+
+    border-bottom:
+        1px solid var(--border);
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================================
+   12. FOOTER
+   ========================================================= */
+
+footer {
+
+    text-align: center;
+
+    padding: 25px;
+
+    color: var(--muted);
+
+    background-color: white;
+
+    border-top:
+        1px solid var(--border);
+
+}
+
+
+/* =========================================================
+   13. LOGIN PAGE
+   ========================================================= */
+
+.login-page {
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #f8fafc
+        );
+
+    display: grid;
+
+    place-items: center;
+
+}
+
+
+.login-wrapper {
+
+    width: min(900px, 92%);
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 45px;
+
+    align-items: center;
+
+}
+
+
+.login-brand h1 {
+
+    font-size: 42px;
+
+    margin: 20px 0 10px;
+
+    color: var(--secondary);
+
+}
+
+
+.login-brand p {
+
+    color: var(--muted);
+
+}
+
+
+/* Login Card */
+
+.login-card {
+
+    background-color: white;
+
+    padding: 35px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.login-card h2 {
+
+    font-size: 28px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.muted {
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   14. FORM ELEMENTS
+   ========================================================= */
+
+label {
+
+    display: block;
+
+    font-weight: 700;
+
+    margin: 18px 0 7px;
+
+}
+
+
+input,
+select,
+textarea {
+
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background-color: white;
+
+    font-size: 15px;
+
+}
+
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px #dbeafe;
+
+}
+
+
+textarea {
+
+    min-height: 110px;
+
+    resize: vertical;
+
+    margin-bottom: 12px;
+
+}
+
+
+.form-message {
+
+    margin-top: 10px;
+
+    text-align: center;
+
+}
+
+
+.back-link {
+
+    display: block;
+
+    text-align: center;
+
+    margin-top: 18px;
+
+    color: var(--primary);
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================================
+   15. DASHBOARD NAVBAR
+   ========================================================= */
+
+.dashboard-nav {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+}
+
+
+.nav-user {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    font-weight: 700;
+
+}
+
+
+.nav-user a {
+
+    color: var(--danger);
+
+}
+
+
+/* =========================================================
+   16. DASHBOARD LAYOUT
+   ========================================================= */
+
+.dashboard-layout {
+
+    display: flex;
+
+    min-height:
+        calc(100vh - 72px);
+
+}
+
+
+/* =========================================================
+   17. SIDEBAR
+   ========================================================= */
+
+.sidebar {
+
+    width: 240px;
+
+    flex-shrink: 0;
+
+    background-color: white;
+
+    border-right:
+        1px solid var(--border);
+
+    padding: 25px 15px;
+
+    position: sticky;
+
+    top: 72px;
+
+    height:
+        calc(100vh - 72px);
+
+}
+
+
+.sidebar a {
+
+    display: block;
+
+    padding: 12px 15px;
+
+    border-radius: 8px;
+
+    color: var(--muted);
+
+    font-weight: 600;
+
+    margin-bottom: 5px;
+
+    transition: 0.3s;
+
+}
+
+
+.sidebar a:hover,
+.sidebar a.active {
+
+    background-color: #eff6ff;
+
+    color: var(--primary);
+
+}
+
+
+/* =========================================================
+   18. DASHBOARD MAIN
+   ========================================================= */
+
+.dashboard-main {
+
+    flex: 1;
+
+    padding: 40px;
+
+    max-width: 1500px;
+
+}
+
+
+/* Page Heading */
+
+.page-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+
+}
+
+
+.page-heading h1 {
+
+    font-size: 32px;
+
+    margin: 8px 0;
+
+}
+
+
+.page-heading p {
+
+    color: var(--muted);
+
+}
+
+
+.date-box {
+
+    background-color: white;
+
+    border:
+        1px solid var(--border);
+
+    padding: 12px 18px;
+
+    border-radius: 10px;
+
+}
+
+
+/* =========================================================
+   19. STATISTICS CARDS
+   ========================================================= */
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.stat-card {
+
+    background-color: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 13px;
+
+    padding: 22px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.stat-card span {
+
+    display: block;
+
+    color: var(--muted);
+
+}
+
+
+.stat-card strong {
+
+    display: block;
+
+    font-size: 32px;
+
+    margin: 5px 0;
+
+    color: var(--secondary);
+
+}
+
+
+.stat-card small {
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   20. PANEL
+   ========================================================= */
+
+.panel {
+
+    background-color: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 14px;
+
+    padding: 25px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(15, 23, 42, 0.04);
+
+}
+
+
+.panel-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 22px;
+
+    gap: 15px;
+
+}
+
+
+.panel-header h2 {
+
+    font-size: 21px;
+
+}
+
+
+.panel-header p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================================
+   21. FILTER
+   ========================================================= */
+
+.filter-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr 1fr auto;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* =========================================================
+   22. AVAILABILITY LIST
+   ========================================================= */
+
+.availability-list {
+
+    display: grid;
+
+    gap: 10px;
+
+}
+
+
+.availability-item {
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 9px;
+
+    padding: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+
+.availability-item > div:first-child {
+
+    flex: 1;
+
+}
+
+
+.availability-item small {
+
+    display: block;
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   23. FACULTY LIST
+   ========================================================= */
+
+.faculty-list {
+
+    display: grid;
+
+    gap: 10px;
+
+}
+
+
+.faculty-row {
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 9px;
+
+    padding: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+
+.faculty-row > div:nth-child(2) {
+
+    flex: 1;
+
+}
+
+
+.faculty-row small {
+
+    display: block;
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   24. AVATAR
+   ========================================================= */
+
+.avatar {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background-color: #dbeafe;
+
+    color: var(--primary);
+
+    font-weight: 800;
+
+}
+
+
+/* =========================================================
+   25. STATUS PILL
+   ========================================================= */
+
+.pill {
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    background-color: #f1f5f9;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+}
+
+
+.pill.available {
+
+    background-color: #dcfce7;
+
+    color: #15803d;
+
+}
+
+
+.pill.busy {
+
+    background-color: #fee2e2;
+
+    color: #b91c1c;
+
+}
+
+
+.pill.upcoming {
+
+    background-color: #fef3c7;
+
+    color: #b45309;
+
+}
+
+
+.pill.completed {
+
+    background-color: #e2e8f0;
+
+    color: #475569;
+
+}
+
+
+.pill.active-pill {
+
+    background-color: #dbeafe;
+
+    color: #1d4ed8;
+
+}
+
+
+/* =========================================================
+   26. TABLE
+   ========================================================= */
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+th,
+td {
+
+    padding: 14px 12px;
+
+    text-align: left;
+
+    border-bottom:
+        1px solid var(--border);
+
+}
+
+
+th {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    background-color: #f8fafc;
+
+}
+
+
+/* =========================================================
+   27. NOTIFICATION
+   ========================================================= */
+
+.notice {
+
+    border-left:
+        4px solid var(--primary);
+
+    background-color: #f8fafc;
+
+    padding: 15px;
+
+    margin-bottom: 10px;
+
+    border-radius: 6px;
+
+}
+
+
+/* =========================================================
+   28. MESSAGE CARD
+   ========================================================= */
+
+.message-card {
+
+    border-left:
+        4px solid var(--primary);
+
+    background-color: #f8fafc;
+
+    padding: 15px;
+
+    margin-bottom: 10px;
+
+    border-radius: 6px;
+
+}
+
+
+.message-card p {
+
+    color: var(--muted);
+
+    margin: 5px 0 10px;
+
+}
+
+
+/* =========================================================
+   29. FACULTY AVAILABILITY CONTROL
+   ========================================================= */
+
+.availability-control {
+
+    display: flex;
+
+    gap: 15px;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+}
+
+
+.status-option {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    border:
+        1px solid var(--border);
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+
+    margin: 0;
+
+    font-weight: 600;
+
+}
+
+
+.status-option input {
+
+    width: auto;
+
+}
+
+
+/* =========================================================
+   30. ADMIN ROOM CARDS
+   ========================================================= */
+
+.room-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.room-card {
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 10px;
+
+    padding: 18px;
+
+    display: grid;
+
+    gap: 7px;
+
+}
+
+
+.room-card span:not(.pill) {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================================
+   31. RESPONSIVE DESIGN - TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .hero {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .feature-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .stats-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .room-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* =========================================================
+   32. RESPONSIVE DESIGN - MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+
+    /* Navbar */
+
+    .navbar {
+
+        padding: 0 20px;
+
+    }
+
+
+    .navbar nav a:not(.btn) {
+
+        display: none;
+
+    }
+
+
+    /* Hero */
+
+    .hero {
+
+        padding: 60px 25px;
+
+    }
+
+
+    /* Sections */
+
+    .section {
+
+        padding: 55px 25px;
+
+    }
+
+
+    /* Feature */
+
+    .feature-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /* About */
+
+    .about {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /* Login */
+
+    .login-wrapper {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /* Dashboard */
+
+    .dashboard-layout {
+
+        display: block;
+
+    }
+
+
+    /* Sidebar */
+
+    .sidebar {
+
+        width: 100%;
+
+        height: auto;
+
+        position: static;
+
+        display: flex;
+
+        overflow-x: auto;
+
+        gap: 5px;
+
+    }
+
+
+    .sidebar a {
+
+        white-space: nowrap;
+
+    }
+
+
+    /* Main */
+
+    .dashboard-main {
+
+        padding: 25px 15px;
+
+    }
+
+
+    /* Statistics */
+
+    .stats-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+
+    /* Filters */
+
+    .filter-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /* Rooms */
+
+    .room-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /* Page heading */
+
+    .page-heading {
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+
+    /* Table */
+
+    table {
+
+        display: block;
+
+        overflow-x: auto;
+
+        white-space: nowrap;
+
+    }
+
+
+    /* User */
+
+    .nav-user {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* =========================================================
+   33. EXTRA SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 450px) {
+
+    .stats-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .hero h1 {
+
+        font-size: 40px;
+
+    }
+
+
+    .hero-actions {
+
+        flex-direction: column;
+
+    }
+
+
+    .hero-actions .btn {
+
+        text-align: center;
+
+    }
+
+
+    .login-card {
+
+        padding: 25px;
+
+    }
+
+
+    .faculty-row {
+
+        flex-wrap: wrap;
+
+    }
+
+}
+
+/* =========================================================
+   34. MODALS & OVERLAYS
+   ========================================================= */
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    display: none;
+    place-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: grid;
+    opacity: 1;
+}
+
+.modal {
+    background: white;
+    width: min(500px, 90%);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-overlay.active .modal {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 {
+    font-size: 22px;
+    color: var(--secondary);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: 0.2s;
+}
+
+.close-btn:hover {
+    color: var(--danger);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.btn:disabled, .small-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* =========================================================
+   35. TOAST NOTIFICATIONS
+   ========================================================= */
+
+#toast-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 9999;
+}
+
+.toast {
+    background-color: white;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 15px 25px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 300px;
+    animation: slideIn 0.4s ease forwards;
+    transform: translateX(120%);
+}
+
+.toast.success { border-left-color: var(--success); }
+.toast.error { border-left-color: var(--danger); }
+.toast.warning { border-left-color: var(--warning); }
+
+.toast h4 { margin-bottom: 3px; font-size: 16px; color: var(--secondary); }
+.toast p { font-size: 14px; color: var(--muted); margin: 0; }
+
+@keyframes slideIn {
+    to { transform: translateX(0); }
+}
+
+@keyframes slideOut {
+    to { transform: translateX(120%); opacity: 0; }
+}
+
+.toast.removing {
+    animation: slideOut 0.4s ease forwards;
+}

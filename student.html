@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Student Dashboard
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css">
+    
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="supabase-client.js"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="dashboard-nav">
+
+    <a href="index.html"
+       class="brand">
+
+        Depstar<span>Smart</span>
+
+    </a>
+
+
+    <div class="nav-user">
+
+        🎓 Student
+
+        <a href="login.html">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<div class="dashboard-layout">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <a href="#dashboard"
+       class="active">
+
+        Dashboard
+
+    </a>
+
+    <a href="#rooms">
+
+        Rooms & Labs
+
+    </a>
+
+    <a href="#faculty">
+
+        Faculty Availability
+
+    </a>
+
+    <a href="#timetable">
+
+        My Timetable
+
+    </a>
+
+    <a href="#messages">
+
+        Messages
+
+    </a>
+
+    <a href="#notifications">
+
+        Notifications
+
+    </a>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="dashboard-main">
+
+
+<!-- PAGE TITLE -->
+
+<div class="page-heading">
+
+    <div>
+
+        <span class="badge">
+            Student Module
+        </span>
+
+        <h1>
+            Student Dashboard
+        </h1>
+
+        <p>
+            Check campus availability and
+            connect with faculty.
+        </p>
+
+    </div>
+
+    <span class="date-box">
+        📅 Today
+    </span>
+
+</div>
+
+
+<!-- ================= STAT CARDS ================= -->
+
+<div class="stats-grid">
+
+
+    <div class="stat-card">
+
+        <span>
+            Available Rooms
+        </span>
+
+        <strong>
+            12
+        </strong>
+
+        <small>
+            Right now
+        </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            Available Labs
+        </span>
+
+        <strong>
+            5
+        </strong>
+
+        <small>
+            Right now
+        </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            Faculty Free
+        </span>
+
+        <strong>
+            8
+        </strong>
+
+        <small>
+            Currently
+        </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            Notifications
+        </span>
+
+        <strong>
+            3
+        </strong>
+
+        <small>
+            Unread
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- ================= ROOM SEARCH ================= -->
+
+<section id="rooms"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Find Available Room / Lab
+            </h2>
+
+            <p>
+                Select date and time to find
+                a free space.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="filter-grid">
+
+        <input type="date">
+        <select>
+            <option>10:00 AM - 11:00 AM</option>
+        </select>
+        <select id="studentRoomFilter">
+            <option value="All Locations">All Locations</option>
+            <option value="Classrooms">Classrooms</option>
+            <option value="Laboratories">Laboratories</option>
+        </select>
+
+        <button class="btn btn-primary" onclick="loadStudentRooms(document.getElementById('studentRoomFilter').value)">
+            Search
+        </button>
+
+    </div>
+
+
+    <!-- ROOM LIST -->
+
+    <div class="availability-list" id="studentRoomList">
+        <!-- Dynamically loaded -->
+    </div>
+
+</section>
+
+
+<!-- ================= FACULTY ================= -->
+
+<section id="faculty"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Faculty Availability
+            </h2>
+
+            <p>
+                Check whether a faculty member is free.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="faculty-list" id="studentFacultyList">
+        <!-- Dynamically loaded -->
+    </div>
+
+</section>
+
+
+<!-- ================= TIMETABLE ================= -->
+
+<section id="timetable"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                My Timetable
+            </h2>
+
+            <p>
+                Today's class schedule.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    Time
+                </th>
+
+                <th>
+                    Subject
+                </th>
+
+                <th>
+                    Room
+                </th>
+
+                <th>
+                    Status
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            <tr>
+
+                <td>
+                    09:00 - 10:00
+                </td>
+
+                <td>
+                    Computer Networks
+                </td>
+
+                <td>
+                    Room 201
+                </td>
+
+                <td>
+                    <span class="pill completed">
+                        Completed
+                    </span>
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    10:00 - 11:00
+                </td>
+
+                <td>
+                    TOC
+                </td>
+
+                <td>
+                    Room 101
+                </td>
+
+                <td>
+                    <span class="pill active-pill">
+                        Ongoing
+                    </span>
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    11:00 - 12:00
+                </td>
+
+                <td>
+                    DBMS
+                </td>
+
+                <td>
+                    Lab 204
+                </td>
+
+                <td>
+                    <span class="pill upcoming">
+                        Upcoming
+                    </span>
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+
+<!-- ================= MESSAGE ================= -->
+
+<section id="messages"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Message Faculty
+            </h2>
+
+            <p>
+                Send a quick message for meetings
+                or discussions.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div style="margin-bottom: 15px;">
+        <label>Select Faculty</label>
+        <select id="studentMessageFaculty">
+            <option value="">Loading faculty...</option>
+        </select>
+    </div>
+
+    <textarea
+        id="studentMessageContent"
+        placeholder="Write your message...">
+    </textarea>
+
+    <button class="btn btn-primary" onclick="submitStudentMessage(this)">
+        Send Message
+    </button>
+
+</section>
+
+
+<!-- ================= NOTIFICATIONS ================= -->
+
+<section id="notifications"
+         class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Notifications
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div id="studentNotificationsContainer">
+        <!-- Dynamically loaded -->
+    </div>
+
+</section>
+
+
+</main>
+
+</div>
+
+<script>
+    // Enforce role
+    enforceRole('student');
+</script>
+<script src="script.js"></script>
+</body>
+
+</html>

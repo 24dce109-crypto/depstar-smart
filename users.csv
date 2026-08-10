@@ -1,0 +1,4 @@
+email,password,raw_user_meta_data
+student@test.com,123456,"{""role"":""student"",""full_name"":""Test Student""}"
+admin@test.com,000000,"{""role"":""admin"",""full_name"":""Test Admin""}"
+faculty@test.com,456789,"{""role"":""faculty"",""full_name"":""Test Faculty""}"
